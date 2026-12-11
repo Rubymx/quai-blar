@@ -9,3 +9,10 @@ realisation-5.jpg
 realisation-6.jpg
 
 Si une photo est absente, l'illustration dessinée s'affiche à sa place.
+
+Photos des produits (dossier photos/produits/) :
+
+quai-flottant.jpg
+quai-sur-pieux.jpg
+quai-sur-roues.jpg
+elevateur.jpg        format vertical de préférence
