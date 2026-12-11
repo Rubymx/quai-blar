@@ -110,7 +110,8 @@
     <label>Longueur approximative (pi)<input id="longueur" name="longueur" type="number" min="0" step="1" placeholder="Ex. : 40"></label>
     <label class="full">Message<textarea id="message" name="message" placeholder="Accès à la rive, profondeur, embarcation à accueillir, date souhaitée…"></textarea></label>
     <div class="full"><button class="btn p" type="submit">Envoyer ma demande</button></div>
-    <p id="ok" role="status">Votre logiciel de courriel s'ouvre avec votre demande. Envoyez-la et on vous contacte sous peu.</p>
+    <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="display:none">
+    <p id="ok" role="status"></p>
   </form>
 </div></section>
 
@@ -173,9 +174,15 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 const f=document.getElementById('f');
 f.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
  const b=[...document.querySelectorAll('#besoins input:checked')].map(x=>x.value).join(', ');
- const body=`Nom : ${v('nom')}\nTéléphone : ${v('tel')}\nCourriel : ${v('courriel')}\nLac ou municipalité : ${v('lac')}\nBesoins : ${b}\nType de quai actuel : ${v('type')}\nLongueur : ${v('longueur')} pi\n\n${v('message')}`;
- location.href='mailto:blarservicedequais@gmail.com?subject='+encodeURIComponent('Demande de soumission – '+v('nom'))+'&body='+encodeURIComponent(body);
- document.getElementById('ok').style.display='block';});
+ const ok=document.getElementById('ok'),btn=f.querySelector('button[type=submit]');
+ const show=(m,bad)=>{ok.textContent=m;ok.className=bad?'bad':'';ok.style.display='block';};
+ btn.disabled=true;btn.textContent='Envoi en cours…';
+ fetch('https://formsubmit.co/ajax/blarservicedequais@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({_subject:'Demande de soumission – '+v('nom'),_template:'table',_captcha:'false',_honey:v('hp'),
+   Nom:v('nom'),Téléphone:v('tel'),Courriel:v('courriel'),'Lac ou municipalité':v('lac'),Besoins:b,'Type de quai actuel':v('type'),'Longueur (pi)':v('longueur'),Message:v('message'),_replyto:v('courriel')||undefined})})
+ .then(r=>r.json()).then(d=>{if(String(d.success)!=='true')throw 0;show('Merci ! Votre demande est envoyée. On vous rappelle sous peu.');f.reset();})
+ .catch(()=>show("L'envoi n'a pas fonctionné. Appelez-nous au 819-572-2538 ou écrivez à blarservicedequais@gmail.com.",true))
+ .finally(()=>{btn.disabled=false;btn.textContent='Envoyer ma demande';});});
 }
 </script>
 </body>
