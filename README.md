@@ -1,6 +1,6 @@
 # Quai Blar
 
-Site web de Quai Blar, distributeur autorisé Quais Bertrand à Magog et environs.
+Site web de Quai Blar, spécialiste des quais à Magog et environs.
 
 ## Pages
 
@@ -14,4 +14,4 @@ Site web de Quai Blar, distributeur autorisé Quais Bertrand à Magog et environ
 - `img/` : logos, `img/photos/` (grandes photos), `img/produits/` (photos des produits)
 - `logo-source/` : logo vectoriel original (PDF)
 
-Photos et caractéristiques des produits : Quais Bertrand.
+
