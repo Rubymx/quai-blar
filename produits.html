@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produits Quais Bertrand</title>
+<meta name="claude:search" content="Catalogue des produits Quais Bertrand offerts par Quai Blar à Magog : quais sur poteaux, flottants et sur roues, revêtements, passerelles, 17 élévateurs à bateau Multimaster, Hydro-Câble et Hydro-Lift, et accessoires. Un outil filtre les élévateurs selon le type d'embarcation et sa longueur ; fiches avec photo, capacité, levée et options, bouton de soumission.">
+<meta name="description" content="Quais, élévateurs à bateau et accessoires Quais Bertrand chez Quai Blar, distributeur autorisé à Magog et environs.">
+<link rel="icon" href="img/logo-quai-blar.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Quai Blar, accueil"><img class="c" src="img/logo-quai-blar.svg" alt="Quai Blar"><img class="w" src="img/logo-quai-blar-blanc.svg" alt="Quai Blar"></a>
+  <ul><li><a href="#quais">Quais</a></li><li><a href="#elevateurs">Élévateurs</a></li><li><a href="#accessoires">Accessoires</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+  <a class="fbn" href="https://www.facebook.com/blarservicedequais" target="_blank" rel="noopener" aria-label="Quai Blar sur Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8z"/></svg></a>
+  <a class="btn p" href="index.html#contact">Soumission</a>
+</div></nav>
+
+<header class="phead">
+  <img src="img/photos/quais-aerien.jpg" alt="Vue aérienne d'un quai Quais Bertrand sur un lac">
+  <div class="band"><div class="wrap">
+    <span class="dist">Distributeur autorisé Quais Bertrand</span>
+    <h1>Nos produits</h1>
+    <p>Quais, élévateurs à bateau et accessoires Quais Bertrand, vendus et installés par Quai Blar à Magog et environs.</p>
+  </div></div>
+</header>
+<div class="subnav"><div class="wrap"><a href="#quais">Quais</a><a href="#revetements">Revêtements</a><a href="#elevateurs">Élévateurs</a><a href="#accessoires">Accessoires</a></div></div>
+
+<section class="band" id="quais"><div class="wrap">
+  <div class="head">
+    <h2>Des quais pour un été sur l'eau</h2>
+    <p>Sur poteaux, flottants ou sur roues : le bon quai dépend de la profondeur, du fond et des variations du niveau de l'eau. Les modules QB2 passent du quai sur poteaux au quai flottant selon la profondeur et s'assemblent en un clic.</p>
+  </div>
+  <div class="grid3" id="types"></div>
+  <div class="sub" id="revetements"><h2 style="font-size:clamp(26px,3vw,34px)">Quatre revêtements</h2><p>Formats offerts pour les quais sur roues.</p></div>
+  <div class="grid4" id="deck"></div>
+  <div class="sub"><h2 style="font-size:clamp(26px,3vw,34px)">Autres types de quais</h2></div>
+  <div class="grid3" id="autres"></div>
+  <p class="note">Il est strictement interdit de se baigner sous un quai.</p>
+</div></section>
+
+<section class="band tint" id="elevateurs"><div class="wrap">
+  <div class="head">
+    <h2>Trouvez l'élévateur pour votre embarcation</h2>
+    <p>Un élévateur garde votre embarcation hors de l'eau : coque protégée, moins d'usure, plus longue durée de vie. Choisissez votre type d'embarcation et sa longueur.</p>
+  </div>
+  <div class="finder">
+    <div><div class="lbl">Type d'embarcation</div><fieldset id="ftype"></fieldset></div>
+    <div><label class="lbl" for="flen">Longueur de l'embarcation <output id="flenv" for="flen">Toutes</output></label><input type="range" id="flen" min="0" max="40" step="1" value="0" aria-describedby="flenv"></div>
+    <div class="count" id="fcount" role="status"></div>
+  </div>
+  <div class="series" id="series"></div>
+  <div class="lifts" id="lifts"></div>
+  <p class="empty" id="empty">Aucun modèle ne correspond. Appelez-nous au 819-572-2538, on trouvera la bonne solution.</p>
+</div></section>
+
+<section class="band" id="accessoires"><div class="wrap">
+  <div class="head">
+    <h2>Des accessoires bien pensés</h2>
+    <p>La plupart s'installent dans le système de rail du quai, sans perçage. Pour l'accès, l'amarrage, la détente, la protection des embarcations et le transport.</p>
+  </div>
+  <div class="filters" id="afilt"></div>
+  <div class="grid4" id="acc"></div>
+  <p class="note">Photos et caractéristiques : Quais Bertrand. Les caractéristiques peuvent changer ; on confirme tout avec vous dans la soumission.</p>
+</div></section>
+
+<section class="band navy"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between">
+  <div><h2>Un projet en tête ?</h2><p class="soft" style="margin-top:10px">On vient voir votre rive et on vous propose le bon produit, installé.</p></div>
+  <div class="cta" style="margin:0"><a class="btn w" href="index.html#contact">Demander une soumission</a><a class="tel" href="tel:+18195722538">819-572-2538</a></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><img src="img/logo-quai-blar-blanc.svg" alt="Quai Blar"></div>
+  <div><b>Produits</b><a href="#quais">Quais</a><br><a href="#elevateurs">Élévateurs à bateau</a><br><a href="#accessoires">Accessoires</a><br>Distributeur Quais Bertrand</div>
+  <div><b>Nous joindre</b><a href="tel:+18195722538">819-572-2538</a><br><a href="mailto:blarservicedequais@gmail.com">blarservicedequais@gmail.com</a><br><a class="fb" href="https://www.facebook.com/blarservicedequais" target="_blank" rel="noopener">Facebook</a></div>
+  <div><b>Secteur et heures</b>Magog et environs<br>Lun – ven, 8 h à 17 h<br>Samedi en saison</div>
+  <small>© <span id="yr"></span> Quai Blar. Photos et caractéristiques des produits : Quais Bertrand.</small>
+</div></footer>
+
+<script src="js/produits.js"></script>
+<script>
+{
+const Q=window.QB;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const quote=n=>'index.html?modele='+encodeURIComponent(n)+'#contact';
+const card=(img,k,t,body,contain)=>`<article class="card"><div class="ph${contain?' contain':''}"><img src="img/produits/${img}.jpg" alt="${esc(t)}" loading="lazy"></div><div class="b">${k?`<span class="k">${esc(k)}</span>`:''}<h3>${esc(t)}</h3>${body}</div></article>`;
+
+/* quais */
+const types=[
+ {img:'quais-sur-poteaux',k:'Eau peu profonde',t:'Quais sur poteaux',d:"Système modulaire à panneaux amovibles et interchangeables, facile à manipuler d'une saison à l'autre. Les quais de 20 pi de long et 8 pi ou plus de large sont renforcés."},
+ {img:'flottant',k:'Eau profonde ou niveau variable',t:'Quais flottants',d:"Vendus au pied carré et conçus sur mesure, parfaits en eaux profondes ou lorsque le niveau de l'eau varie énormément."},
+ {img:'essieu-braquette-et-roues',k:'Retrait sans effort',t:'Quais sur roues',d:"Un essieu et des roues de plastique de 24 po permettent de sortir le quai de l'eau facilement à l'automne."}
+];
+$('types').innerHTML=types.map(x=>card(x.img,x.k,x.t,`<p>${esc(x.d)}</p><a href="${quote(x.t)}">Demander une soumission</a>`)).join('');
+$('deck').innerHTML=Q.deck.map(x=>card(x.slug,x.sub,x.name,`<p>${esc(x.desc)}</p><div class="sizes">${x.sizes.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`)).join('');
+const autres=[
+ {img:'passerelles',t:'Passerelles',d:"Le lien entre votre terrain et votre quai, en pente montante ou descendante. Cèdre rouge, Thruflow, X-Wave ou aluminium, avec rampe d'aluminium ou de cordage."},
+ {img:'plateforme-de-baignade',t:'Plateforme de baignade',d:"Plateforme flottante sur mesure pour la baignade et les plongeons au large, en eau profonde. Flotteurs de 12 po, échelle de 3, 4 ou 5 marches en option."},
+ {img:'commerciaux',t:'Quais commerciaux',d:"Quais flottants pour marinas, clubs, municipalités et ports de plaisance. Aluminium marin de série 6000, flottabilité de 30 à 50 lb/pi ou plus."}
+];
+$('autres').innerHTML=autres.map(x=>card(x.img,'',x.t,`<p>${esc(x.d)}</p><a href="${quote(x.t)}">Demander une soumission</a>`)).join('');
+
+/* élévateurs */
+const SER={'Manuel':{c:'#616b6a',n:'Multimaster (manuel)',d:"Levée à la manivelle, structure en aluminium soudé et câble en inox. Moteur 12V ou 110V en option."},
+ 'Hydro-Câble':{c:'#2b62aa',n:'Hydro-Câble',d:"Hydraulique à câble : on monte le bateau sans effort, avec un contrôle manuel et 2 télécommandes sans fil."},
+ 'Hydro-Lift':{c:'#141c35',n:'Hydro-Lift',d:"Hydraulique sans câble, rien qui s'use. Levée jusqu'à 72 po, alimentation 12V avec panneau solaire."}};
+$('series').innerHTML=Object.values(SER).map(s=>`<div style="--c:${s.c}"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p></div>`).join('');
+const TY=[['','Toutes'],['motomarine','Motomarine'],['chaloupe','Chaloupe'],['bateau','Bateau'],['ponton','Ponton']];
+$('ftype').innerHTML=TY.map(([v,n],i)=>`<label class="chip"><input type="radio" name="ftype" id="ft${i}" value="${v}"${i===0?' checked':''}><span>${n}</span></label>`).join('');
+const fmt=n=>n==null?'–':n.toLocaleString('fr-CA');
+const liftCard=l=>`<article class="card lift"><div class="ph"><img src="img/produits/${l.slug}.jpg" alt="${esc(l.name)}" loading="lazy"></div><div class="b"><div class="top"><h3>${esc(l.name)}</h3><span class="tag" style="background:${SER[l.serie].c}">${esc(l.serie==='Manuel'?'Manuel':l.serie)}</span></div><p>${esc(l.sub)}${l.ponton&&!/ponton/i.test(l.sub)?' · convertible pour ponton':''}</p>
+<div class="spec"><div><b>${fmt(l.cap)} lb</b><span>Capacité</span></div><div><b>${fmt(l.levee)} po</b><span>Levée</span></div><div><b>${fmt(l.largeur)} po</b><span>Largeur</span></div></div>
+<details><summary>Caractéristiques et options</summary><ul>${l.feats.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${l.opt.length?`<b style="font-size:14.5px">Options</b><ul>${l.opt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p>Poids : ${fmt(l.poids)} lb · Pattes : ${fmt(l.pattes)} po</p></details>
+<div class="act"><a class="btn p" href="${quote(l.name)}">Soumission</a></div></div></article>`;
+function match(l,t,len){
+ if(t&&!l.types.includes(t))return false;
+ if(!len)return true;
+ if(l.lo!=null)return len>=l.lo&&len<=l.hi;
+ if(l.types.length===1&&l.types[0]==='ponton')return true;
+ return len<=16;
+}
+function draw(){
+ const t=document.querySelector('input[name=ftype]:checked').value,len=+$('flen').value;
+ $('flenv').textContent=len?len+' pi':'Toutes';
+ const r=Q.lifts.filter(l=>match(l,t,len));
+ $('lifts').innerHTML=r.map(liftCard).join('');
+ $('fcount').textContent=r.length+(r.length>1?' modèles':' modèle');
+ $('empty').style.display=r.length?'none':'block';
+}
+$('ftype').addEventListener('change',draw);$('flen').addEventListener('input',draw);draw();
+
+/* accessoires */
+const cats=['Tous',...new Set(Q.acc.map(a=>a.cat))];
+$('afilt').innerHTML=cats.map((c,i)=>`<label class="chip"><input type="radio" name="acat" id="ac${i}" value="${esc(c)}"${i===0?' checked':''}><span>${esc(c)}</span></label>`).join('');
+function drawAcc(){const c=document.querySelector('input[name=acat]:checked').value;
+ $('acc').innerHTML=Q.acc.filter(a=>c==='Tous'||a.cat===c).map(a=>card(a.slug,a.cat,a.name,a.lines.length>1?`<ul>${a.lines.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(a.lines[0]||'')}</p>`,true)).join('');}
+$('afilt').addEventListener('change',drawAcc);drawAcc();
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>

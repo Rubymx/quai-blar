@@ -1,18 +1,17 @@
 # Quai Blar
 
-Site web de Quai Blar : installation, retrait, vente et réparation de quais et d'élévateurs à bateau.
+Site web de Quai Blar, distributeur autorisé Quais Bertrand à Magog et environs.
 
-## Contenu
+## Pages
 
-- `index.html` : la page du site
-- `img/` : logo (couleur et blanc)
-- `photos/` : vos photos, voir `photos/LISEZ-MOI.txt` pour les noms de fichiers
+- `index.html` : accueil, services, calendrier de saison, inspirations, formulaire de soumission
+- `produits.html` : quais, revêtements, élévateurs (avec outil de choix) et accessoires
+
+## Fichiers
+
+- `css/site.css` : styles communs
+- `js/produits.js` : données des produits (élévateurs, accessoires, revêtements)
+- `img/` : logos, `img/photos/` (grandes photos), `img/produits/` (photos des produits)
 - `logo-source/` : logo vectoriel original (PDF)
 
-## À remplacer
-
-Téléphone (555-555-0186), courriel (info@exemple.com), région desservie, heures et légendes de la galerie sont des exemples.
-
-## Mise en ligne
-
-Settings → Pages → Branch : `main`, dossier `/ (root)` → Save.
+Photos et caractéristiques des produits : Quais Bertrand.
