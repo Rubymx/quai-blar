@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quai Blar</title>
+<meta name="claude:search" content="Site web d'une entreprise de quais résidentiels au bord de l'eau : installation printanière et retrait automnal, vente de quais flottants, sur pieux et sur roues, élévateurs à bateau, réparation. Grande scène illustrée d'un lac avec quai et bateau, calendrier de saison, galerie de réalisations et formulaire de réservation. Couleurs marine et bleu du logo.">
+<link rel="icon" href="img/logo-quai-blar.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : site d'entreprise, calme et confiant, matin d'été sur un lac
+   IDEA le quai lui-même, vu de côté, posé sur l'eau ; chaque section est une planche du quai
+   PICTURE grande scène de lac : collines, forêt, chalet, quai sur pieux avec échelle, bateau sur élévateur
+   COLOUR blanc, marine PMS 295 dominant, bleu PMS 286 en soutien, gris Cool Grey 10, teinte de lac pâle
+   TYPE Montserrat 800 (proche de la lettre du logo) + Figtree
+   LAYOUT laptop : scène plein écran, titre dans le ciel à gauche ; téléphone : titre, puis scène, puis boutons */
+:root{color-scheme:light dark;--navy:#141c35;--blue:#2b62aa;--grey:#616b6a;--bg:light-dark(#ffffff,#0d1326);--ink:light-dark(#141c35,#eef2f8);--soft:light-dark(#555e66,#a8b3c2);--tint:light-dark(#eaf1fa,#162043);--line:light-dark(#d6dde6,#26304f);--card:light-dark(#ffffff,#121a33);--link:light-dark(#2b62aa,#7fb0ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--link)}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(36px,5vw,62px)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:20px;line-height:1.2;letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:700 15.5px Montserrat,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.btn.p{background:var(--blue);color:#fff}
+.btn.p:hover{background:#214f8c}
+.btn.g{border-color:currentColor;color:var(--navy);background:rgba(255,255,255,.7)}
+.btn.g:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding-block:10px;padding-inline:max(5vw,16px)}
+nav .btn{margin-left:auto}
+nav ul+.btn{margin-left:0}
+.logo img{height:54px;width:auto}
+.logo .w{display:none}
+nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+@media(max-width:820px){nav ul+.btn{margin-left:auto}}
+nav ul a{color:var(--ink);text-decoration:none;font:600 15px Montserrat,sans-serif}
+nav ul a:hover{color:var(--link)}
+/* hero */
+.hero{position:relative;display:grid;min-height:min(92svh,860px);background:#dfeaf6;color:#141c35;overflow:hidden}
+.hero>*{grid-area:1/1}
+.hero .art{position:absolute;inset:0}
+.hero .art svg,.hero .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero.photo .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.92) 0,rgba(255,255,255,.6) 40%,transparent 70%)}
+.hero .txt{position:relative;align-self:start;padding-top:clamp(36px,5vw,72px)}
+.hero .txt .wrap>div{max-width:620px}
+.hero p.lead{font-size:19px;margin-top:18px;color:#2c3650;max-width:32em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.cta .tel{font:800 18px Montserrat,sans-serif;color:#141c35;text-decoration:none;white-space:nowrap;background:rgba(255,255,255,.85);padding:12px 18px;border-radius:999px}
+/* sections */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:44px}
+.head p{color:var(--soft);font-size:18px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:10px;align-content:start}
+.svc svg{width:52px;height:52px}
+.svc p{color:var(--soft);font-size:16px}
+.svc .when{font:700 13.5px Montserrat,sans-serif;color:var(--link)}
+.types{background:var(--navy);color:#eef2f8}
+.types .head p{color:#b9c4d6}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tgrid article{background:#1b2547;border-radius:18px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.tgrid svg{width:100%;height:auto;display:block;background:linear-gradient(#26345f 0 58%,#2b62aa 58%)}
+.tgrid .b{padding:22px;display:grid;gap:10px;align-content:start}
+.tgrid p{color:#c5cfdf;font-size:15.5px}
+.tgrid dl{margin:6px 0 0;display:grid;gap:6px;font-size:14.5px}
+.tgrid dt{display:inline;color:#8fb6ea;font-weight:600}
+.tgrid dd{display:inline;margin:0;color:#eef2f8}
+/* calendrier */
+.cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:8px}
+.cal div{text-align:center;font:600 13px Montserrat,sans-serif;color:var(--soft);padding-bottom:6px}
+.cal div i,.cal div em{font-style:normal}.cal div em{display:none}
+.cal span{grid-row:2;height:58px;border-radius:10px;display:flex;align-items:center;padding:0 14px;font:700 15px Montserrat,sans-serif;color:#fff;white-space:nowrap;overflow:hidden}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.legend b{display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif}
+.legend b::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c)}
+.legend p{color:var(--soft);font-size:15.5px;margin-top:6px}
+.note{font-size:14px;color:var(--soft);margin-top:24px}
+/* galerie */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gal figure{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#dfeaf6}
+.gal figure.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gal svg,.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,28,53,.85);color:#fff;font:600 14px Montserrat,sans-serif;padding:7px 12px;border-radius:999px}
+/* démarche */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{border-top:4px solid var(--blue);padding-top:18px}
+.steps li::before{counter-increment:s;content:"Étape " counter(s);display:block;font:700 14px Montserrat,sans-serif;color:var(--link);margin-bottom:8px}
+.steps p{color:var(--soft);margin-top:8px;font-size:16px}
+/* contact */
+.contact{background:var(--tint)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:40px 64px}
+.contact dl{margin:28px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px 22px}
+.contact dt{color:var(--soft)}
+.contact dd{margin:0;font-weight:600}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;background:var(--card);padding:clamp(20px,3vw,36px);border-radius:20px;border:1px solid var(--line)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px Figtree,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:600;font-size:15px}
+.chip input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+#ok{grid-column:1/-1;padding:14px 16px;background:#e3f3e8;color:#14532d;border-radius:10px;display:none}
+footer{background:var(--navy);color:#b9c4d6;font-size:15.5px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:28px 40px;align-items:start}
+footer img{width:200px}
+footer b{color:#fff;font-family:Montserrat,sans-serif;display:block;margin-bottom:6px}
+footer a{color:#dbe5f3;text-decoration:none}
+footer small{display:block;margin-top:28px;color:#8590a6;font-size:13px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .c{display:none}:root:not([data-theme=light]) .logo .w{display:block}}
+:root[data-theme=dark] .logo .c{display:none}:root[data-theme=dark] .logo .w{display:block}
+@media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){nav ul{display:none}.head,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cal span{font-size:13px;padding:0 8px}}
+@media(max-width:700px){.hero{display:flex;flex-direction:column-reverse;min-height:0}.hero .art{position:relative;height:62vw;min-height:260px}.hero.photo .art::after{display:none}.hero .txt{padding-block:32px 28px;background:#dfeaf6}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svc,.tgrid,.steps,.legend,form{grid-template-columns:minmax(0,1fr)}.gal figure.big{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}.logo img{height:44px}.cal div i{display:none}.cal div em{display:inline}.cal span{font-size:0;padding:0;height:34px}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@keyframes bob{50%{transform:translateY(5px)}}
+.bob{animation:bob 4s ease-in-out infinite}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#" aria-label="Quai Blar, accueil"><img class="c" src="img/logo-quai-blar.svg" alt="Quai Blar"><img class="w" src="img/logo-quai-blar-blanc.svg" alt="Quai Blar"></a>
+  <ul><li><a href="#services">Services</a></li><li><a href="#quais">Nos quais</a></li><li><a href="#saison">Saison</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a class="btn p" href="#contact">Réserver</a>
+</div></nav>
+
+<header class="hero" id="hero">
+  <div class="art">
+    <svg id="scene" viewBox="0 0 1600 820" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un lac au matin : quai sur pieux avec échelle, bateau sur élévateur, chalet et forêt"></svg>
+    <img src="photos/accueil.jpg" alt="" onload="document.getElementById('hero').classList.add('photo')" onerror="this.remove()">
+  </div>
+  <div class="txt band" style="padding-bottom:0"><div class="wrap"><div>
+    <h1>Votre quai prêt pour l'été, rangé avant l'hiver.</h1>
+    <p class="lead">Installation au printemps, retrait à l'automne, vente de quais et d'élévateurs à bateau, réparations : Quai Blar s'occupe de votre bord de l'eau, du premier pieu à la dernière planche.</p>
+    <div class="cta"><a class="btn p" href="#contact">Réserver ma saison</a><a class="btn g" href="#quais">Voir les quais</a><a class="tel" href="tel:+15555550186">555-555-0186</a></div>
+  </div></div></div>
+</header>
+
+<section class="band" id="services"><div class="wrap">
+  <div class="head">
+    <h2>Un seul appel pour tout votre bord de l'eau</h2>
+    <p>On installe, on retire, on répare et on conseille. Vous profitez du lac, on s'occupe du reste, saison après saison.</p>
+  </div>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band types" id="quais"><div class="wrap">
+  <div class="head">
+    <h2>Le bon quai pour votre lac</h2>
+    <p>Profondeur, type de fond, variation du niveau d'eau, vagues : chaque rive est différente. On vient voir sur place avant de vous recommander quoi que ce soit.</p>
+  </div>
+  <div class="tgrid" id="tgrid"></div>
+</div></section>
+
+<section class="band" id="saison"><div class="wrap">
+  <div class="head">
+    <h2>Votre année au bord de l'eau</h2>
+    <p>Les dates suivent la glace et le niveau de l'eau de votre lac. Réservez tôt : les premières semaines d'installation se remplissent vite.</p>
+  </div>
+  <div class="cal" id="cal"></div>
+  <div class="legend" id="legend"></div>
+</div></section>
+
+<section class="band" id="realisations" style="padding-top:0"><div class="wrap">
+  <div class="head">
+    <h2>Nos réalisations</h2>
+    <p>Quais flottants, sur pieux, élévateurs et passerelles, installés sur les lacs et rivières de la région.</p>
+  </div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Comment ça fonctionne</h2><p>Simple, clair et sans surprise, du premier appel jusqu'au retrait d'automne.</p></div>
+  <ol class="steps">
+    <li><h3>Appel ou formulaire</h3><p>Vous nous parlez de votre terrain, de votre lac et de votre équipement actuel.</p></li>
+    <li><h3>Visite sur place</h3><p>On mesure la profondeur, on regarde le fond et l'accès à la rive.</p></li>
+    <li><h3>Soumission détaillée</h3><p>Prix ferme, options et date d'intervention prévue.</p></li>
+    <li><h3>Installation</h3><p>Une équipe équipée met le quai à l'eau, vérifie le niveau et l'ancrage.</p></li>
+  </ol>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Réservez votre installation</h2>
+    <p style="margin-top:16px;color:var(--soft)">Remplissez le formulaire ou appelez-nous. On vous revient dans un jour ouvrable avec une date ou une visite.</p>
+    <dl>
+      <dt>Téléphone</dt><dd><a href="tel:+15555550186">555-555-0186</a></dd>
+      <dt>Courriel</dt><dd><a href="mailto:info@exemple.com">info@exemple.com</a></dd>
+      <dt>Secteur</dt><dd>Lacs et rivières de la région</dd>
+      <dt>Heures</dt><dd>Lun – ven, 8 h à 17 h<br>Samedi en saison</dd>
+    </dl>
+  </div>
+  <form id="f">
+    <label>Nom<input id="nom" name="nom" required autocomplete="name"></label>
+    <label>Téléphone<input id="tel" name="tel" type="tel" required autocomplete="tel"></label>
+    <label>Courriel<input id="courriel" name="courriel" type="email" autocomplete="email"></label>
+    <label>Lac ou municipalité<input id="lac" name="lac" placeholder="Ex. : lac des Sables"></label>
+    <fieldset class="full" id="besoins"><legend>Vos besoins</legend></fieldset>
+    <label>Type de quai actuel
+      <select id="type" name="type"><option>Je n'ai pas encore de quai</option><option>Quai flottant</option><option>Quai sur pieux</option><option>Quai sur roues</option><option>Je ne sais pas</option></select>
+    </label>
+    <label>Longueur approximative (pi)<input id="longueur" name="longueur" type="number" min="0" step="1" placeholder="Ex. : 40"></label>
+    <label class="full">Message<textarea id="message" name="message" placeholder="Accès à la rive, profondeur, bateau à accueillir, date souhaitée…"></textarea></label>
+    <div class="full"><button class="btn p" type="submit">Envoyer ma demande</button></div>
+    <p id="ok" role="status">Merci ! Votre demande est bien reçue. On vous contacte sous peu.</p>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><img src="img/logo-quai-blar-blanc.svg" alt="Quai Blar"></div>
+  <div><b>Services</b>Installation et retrait<br>Vente de quais<br>Élévateurs à bateau<br>Réparation</div>
+  <div><b>Nous joindre</b><a href="tel:+15555550186">555-555-0186</a><br><a href="mailto:info@exemple.com">info@exemple.com</a></div>
+  <div><b>Heures</b>Lun – ven, 8 h à 17 h<br>Samedi en saison</div>
+  <small class="full" style="grid-column:1/-1">© <span id="yr"></span> Quai Blar. Téléphone, courriel et textes d'exemple, à remplacer.</small>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+/* ---------- scène principale ---------- */
+function pine(x,y,h,c){const w=h*.42;return `<path d="M${x} ${y-h}L${x+w*.55} ${y-h*.55}H${x+w*.3}L${x+w*.8} ${y-h*.2}H${x+w*.45}L${x+w} ${y}H${x-w}L${x-w*.45} ${y-h*.2}H${x-w*.8}L${x-w*.3} ${y-h*.55}H${x-w*.55}Z" fill="${c}"/>`}
+function scene(o){
+  seed=o.seed;const W=1600,H=820,sh=o.shore;
+  let s=`<defs><linearGradient id="sk${o.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0f3"/><stop offset="1" stop-color="#f6efe4"/></linearGradient>
+  <linearGradient id="lk${o.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f86c6"/><stop offset=".35" stop-color="#2b62aa"/><stop offset="1" stop-color="#141c35"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#sk${o.id})"/>
+  <circle cx="${o.sun}" cy="${sh-150}" r="70" fill="#fff6e3"/>
+  <path d="M0 ${sh-90}C260 ${sh-170} 420 ${sh-120} 640 ${sh-150}S1100 ${sh-210} 1600 ${sh-120}V${sh}H0Z" fill="#a9bfd8"/>
+  <path d="M0 ${sh-40}C300 ${sh-100} 520 ${sh-60} 820 ${sh-95}S1300 ${sh-70} 1600 ${sh-60}V${sh}H0Z" fill="#6f8db4"/>`;
+  let t='';for(let x=-20;x<W+40;x+=18+rnd()*22){const h=50+rnd()*70;t+=pine(x,sh+4,h,rnd()<.5?'#1f2d52':'#26386a')}
+  s+=t;
+  s+=`<rect y="${sh}" width="${W}" height="${H-sh}" fill="url(#lk${o.id})"/>`;
+  let r='';for(let i=0;i<46;i++){const y=sh+12+rnd()*(H-sh-20),x=rnd()*W,w=40+rnd()*160;r+=`<rect x="${x}" y="${y}" width="${w}" height="3" rx="1.5" fill="#fff" opacity="${(.08+rnd()*.18).toFixed(2)}"/>`}
+  s+=r;
+  if(o.cabin){const cx=o.cabin;s+=`<g><path d="M${cx-140} ${sh+6}V${sh-80}L${cx} ${sh-170}L${cx+140} ${sh-80}V${sh+6}Z" fill="#e9e4da"/><path d="M${cx-165} ${sh-72}L${cx} ${sh-182}L${cx+165} ${sh-72}L${cx+150} ${sh-62}L${cx} ${sh-160}L${cx-150} ${sh-62}Z" fill="#141c35"/><rect x="${cx-90}" y="${sh-60}" width="56" height="46" fill="#2b62aa"/><rect x="${cx+30}" y="${sh-60}" width="56" height="46" fill="#2b62aa"/><path d="M${cx-30} ${sh-112}h60v40h-60z" fill="#2b62aa"/><rect x="${cx-160}" y="${sh+2}" width="320" height="10" fill="#c4b8a3"/></g>`;
+    for(let k=0;k<6;k++)s+=pine(cx+170+k*38+rnd()*14,sh+10,110+rnd()*80,'#141c35');}
+  /* quai */
+  const dy=o.deck,x1=o.dx1,x2=o.dx2;
+  let d=`<rect x="${x1}" y="${dy+20}" width="${x2-x1}" height="14" fill="#141c35" opacity=".35"/>`;
+  for(let x=x1+20;x<x2;x+=130)d+=`<rect x="${x}" y="${dy}" width="12" height="${H-dy}" fill="#141c35"/><rect x="${x}" y="${dy+40}" width="12" height="18" fill="#2b62aa" opacity=".35"/>`;
+  d+=`<rect x="${x1}" y="${dy-4}" width="${x2-x1}" height="22" rx="3" fill="#b88552"/><rect x="${x1}" y="${dy+14}" width="${x2-x1}" height="8" fill="#9aa5b1"/>`;
+  for(let x=x1+8;x<x2;x+=34)d+=`<rect x="${x}" y="${dy-4}" width="2" height="18" fill="#8f6238"/>`;
+  if(o.ladder)d+=`<g stroke="#c9d1da" stroke-width="7" fill="none" stroke-linecap="round"><path d="M${x1+40} ${dy+20}V${dy+150}M${x1+80} ${dy+20}V${dy+150}"/><path d="M${x1+40} ${dy-40}C${x1+40} ${dy-70} ${x1+20} ${dy-70} ${x1+20} ${dy-40}M${x1+80} ${dy-40}C${x1+80} ${dy-70} ${x1+60} ${dy-70} ${x1+60} ${dy-40}" /><path d="M${x1+40} ${dy-40}V${dy}M${x1+80} ${dy-40}V${dy}"/><path d="M${x1+40} ${dy+60}h40M${x1+40} ${dy+100}h40M${x1+40} ${dy+140}h40"/></g>`;
+  if(o.bench)d+=`<g fill="#141c35"><rect x="${o.bench}" y="${dy-44}" width="110" height="10" rx="3"/><rect x="${o.bench}" y="${dy-74}" width="110" height="8" rx="3"/><rect x="${o.bench+10}" y="${dy-34}" width="8" height="30"/><rect x="${o.bench+92}" y="${dy-34}" width="8" height="30"/></g>`;
+  s+=d;
+  /* bateau sur élévateur */
+  if(o.boat){const bx=o.boat,by=dy-30;s+=`<g><rect x="${bx-10}" y="${by-150}" width="12" height="${H}" fill="#9aa5b1"/><rect x="${bx+330}" y="${by-150}" width="12" height="${H}" fill="#9aa5b1"/><rect x="${bx-10}" y="${by-158}" width="352" height="12" rx="4" fill="#c9d1da"/><g class="bob"><path d="M${bx+20} ${by}H${bx+330}L${bx+300} ${by+54}H${bx+60}Z" fill="#fff"/><path d="M${bx+26} ${by+12}H${bx+325}L${bx+318} ${by+24}H${bx+32}Z" fill="#2b62aa"/><path d="M${bx+120} ${by}L${bx+150} ${by-50}H${bx+250}L${bx+270} ${by}Z" fill="#eef2f8"/><path d="M${bx+158} ${by-40}H${bx+238}L${bx+252} ${by-8}H${bx+146}Z" fill="#141c35" opacity=".8"/><rect x="${bx+40}" y="${by+54}" width="280" height="10" fill="#616b6a"/></g></g>`}
+  if(o.buoy)s+=`<g class="bob"><ellipse cx="${o.buoy}" cy="${dy+110}" rx="22" ry="8" fill="#141c35" opacity=".3"/><path d="M${o.buoy-16} ${dy+108}a16 16 0 0 1 32 0z" fill="#e2483d"/><rect x="${o.buoy-3}" y="${dy+70}" width="6" height="26" fill="#141c35"/></g>`;
+  return s;
+}
+document.getElementById('scene').innerHTML=scene({id:'h',seed:11,shore:650,sun:1150,cabin:1380,deck:722,dx1:960,dx2:1600,ladder:true,bench:1180,boat:500,buoy:280});
+
+/* ---------- services ---------- */
+const ico={
+ up:'<circle cx="26" cy="26" r="25" fill="#eaf1fa"/><rect x="10" y="30" width="32" height="6" rx="2" fill="#2b62aa"/><path d="M26 10v16M19 17l7-7 7 7" stroke="#141c35" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ down:'<circle cx="26" cy="26" r="25" fill="#eaf1fa"/><rect x="10" y="12" width="32" height="6" rx="2" fill="#2b62aa"/><path d="M26 22v18M19 33l7 7 7-7" stroke="#141c35" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ dock:'<circle cx="26" cy="26" r="25" fill="#eaf1fa"/><rect x="8" y="22" width="36" height="7" rx="2" fill="#141c35"/><g fill="#141c35"><rect x="12" y="29" width="4" height="12"/><rect x="36" y="29" width="4" height="12"/></g><path d="M6 40q5-4 10 0t10 0 10 0 10 0" stroke="#2b62aa" stroke-width="3" fill="none"/>',
+ boat:'<circle cx="26" cy="26" r="25" fill="#eaf1fa"/><path d="M10 26h32l-4 9H14z" fill="#141c35"/><path d="M20 26l3-7h10l3 7z" fill="#2b62aa"/><path d="M8 12v30M44 12v30M8 12h36" stroke="#616b6a" stroke-width="3" fill="none"/>',
+ fix:'<circle cx="26" cy="26" r="25" fill="#eaf1fa"/><path d="M33 12a8 8 0 0 0-9 11L13 34l5 5 11-11a8 8 0 0 0 11-9l-5 5-4-1-1-4z" fill="#141c35"/>',
+ eye:'<circle cx="26" cy="26" r="25" fill="#eaf1fa"/><path d="M10 26q16-16 32 0q-16 16-32 0z" fill="#141c35"/><circle cx="26" cy="26" r="6" fill="#2b62aa"/>'
+};
+const services=[
+ {i:'up',t:"Installation printanière",w:"Avril à juin",d:"Mise à l'eau de votre quai, de vos passerelles et de votre élévateur, mise à niveau et ancrage vérifiés."},
+ {i:'down',t:"Retrait automnal",w:"Septembre à novembre",d:"On sort le tout de l'eau avant les glaces et on le range sur votre terrain, prêt pour le printemps."},
+ {i:'dock',t:"Vente de quais",w:"Toute l'année",d:"Quais flottants, sur pieux et sur roues en aluminium, avec plancher de bois ou composite."},
+ {i:'boat',t:"Élévateurs à bateau",w:"Vente et installation",d:"Élévateurs pour bateau, ponton et motomarine, ajustés au poids et à la coque de votre embarcation."},
+ {i:'fix',t:"Réparation et modifications",w:"Sur place",d:"Planches, flotteurs, pieux, quincaillerie : on répare, on allonge ou on ajoute une section en L ou en T."},
+ {i:'eye',t:"Conseil et inspection",w:"Visite sur place",d:"On évalue votre rive et votre équipement actuel avant de recommander la meilleure solution."}
+];
+document.getElementById('svc').innerHTML=services.map(s=>`<article><svg viewBox="0 0 52 52" aria-hidden="true">${ico[s.i]}</svg><h3>${esc(s.t)}</h3><span class="when">${esc(s.w)}</span><p>${esc(s.d)}</p></article>`).join('');
+
+/* ---------- types de quais ---------- */
+const wl=`<path d="M0 87q15-5 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0" stroke="#7fb0ee" stroke-width="2" fill="none" opacity=".7"/>`;
+const deck=(y)=>`<rect x="20" y="${y}" width="200" height="12" rx="2" fill="#b88552"/><rect x="20" y="${y+12}" width="200" height="5" fill="#9aa5b1"/>`;
+const types=[
+ {t:"Quai flottant",d:"Il suit le niveau de l'eau. Le choix sûr pour l'eau profonde ou un niveau qui varie.",f:"Eau profonde, fond vaseux",n:"S'ajuste tout seul",svg:deck(70)+'<g fill="#e9eef5"><rect x="34" y="87" width="56" height="16" rx="5"/><rect x="150" y="87" width="56" height="16" rx="5"/></g>'+wl+'<rect y="138" width="240" height="22" fill="#1d3a6e"/>'},
+ {t:"Quai sur pieux",d:"Stable et solide, fixé au fond. Idéal en eau peu profonde avec un niveau constant.",f:"Moins de 6 pi, fond ferme",n:"Pieux ajustables",svg:deck(56)+'<g fill="#141c35"><rect x="40" y="73" width="7" height="77"/><rect x="120" y="73" width="7" height="77"/><rect x="196" y="73" width="7" height="77"/></g>'+wl+'<rect y="146" width="240" height="14" fill="#1d3a6e"/>'},
+ {t:"Quai sur roues",d:"Il se roule hors de l'eau à l'automne. Parfait pour les fonds sablonneux et les rives en pente douce.",f:"Plage, fond de sable",n:"Retrait facile",svg:deck(52)+'<g fill="#141c35"><rect x="50" y="69" width="7" height="58"/><rect x="180" y="69" width="7" height="58"/></g><g fill="#141c35"><circle cx="53" cy="132" r="13"/><circle cx="183" cy="132" r="13"/></g><g fill="#9aa5b1"><circle cx="53" cy="132" r="5"/><circle cx="183" cy="132" r="5"/></g>'+wl+'<rect y="145" width="240" height="15" fill="#1d3a6e"/>'},
+ {t:"Élévateur à bateau",d:"Il sort votre embarcation de l'eau : coque protégée, moins d'algues, moins d'usure.",f:"Bateau, ponton, motomarine",n:"Manuel ou électrique",svg:'<g fill="#9aa5b1"><rect x="40" y="20" width="7" height="130"/><rect x="193" y="20" width="7" height="130"/><rect x="36" y="16" width="168" height="8" rx="3"/></g><path d="M60 58h130l-12 22H74z" fill="#fff"/><path d="M62 63h126l-3 5H65z" fill="#2b62aa"/><path d="M100 58l10-18h40l8 18z" fill="#eef2f8"/><rect x="66" y="80" width="114" height="5" fill="#616b6a"/>'+wl+'<rect y="146" width="240" height="14" fill="#1d3a6e"/>'}
+];
+document.getElementById('tgrid').innerHTML=types.map(t=>`<article><svg viewBox="0 0 240 160" aria-hidden="true">${t.svg}</svg><div class="b"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p><dl><div><dt>Pour : </dt><dd>${esc(t.f)}</dd></div><div><dt>Niveau d'eau : </dt><dd>${esc(t.n)}</dd></div></dl></div></article>`).join('');
+
+/* ---------- calendrier ---------- */
+const mois=["Jan","Fév","Mars","Avr","Mai","Juin","Juil","Août","Sept","Oct","Nov","Déc"];
+const per=[
+ {n:"Réservations",a:1,b:3,c:"#616b6a",p:"On planifie les installations du printemps. Les premières dates partent en premier."},
+ {n:"Installation",a:4,b:6,c:"#2b62aa",p:"Dès que la glace est partie et que l'eau le permet, votre quai retourne à l'eau."},
+ {n:"Saison sur l'eau",a:7,b:8,c:"#4f86c6",p:"Réparations, ajouts de sections et élévateurs, au besoin, même en pleine saison."},
+ {n:"Retrait",a:9,b:11,c:"#141c35",p:"Sortie de l'eau avant le gel et rangement sur votre terrain."}
+];
+const now=new Date().getMonth()+1;
+document.getElementById('cal').innerHTML=mois.map((m,i)=>`<div style="${i+1===now?'color:var(--ink);font-weight:800':''}"><i>${m}</i><em>${m[0]}</em></div>`).join('')+per.map(p=>`<span style="grid-column:${p.a}/${p.b+1};background:${p.c}">${esc(p.n)}</span>`).join('')+`<span style="grid-column:12/13;background:repeating-linear-gradient(-45deg,#d6dde6 0 6px,#eaf1fa 6px 12px);color:#141c35"></span>`;
+document.getElementById('legend').innerHTML=per.map(p=>`<div style="--c:${p.c}"><b>${esc(p.n)}</b><p>${esc(p.p)}</p></div>`).join('');
+
+/* ---------- galerie ---------- */
+const gal=[
+ {c:"Quai sur pieux avec élévateur",big:true,o:{seed:3,shore:330,sun:1200,cabin:0,deck:470,dx1:300,dx2:1600,ladder:true,bench:900,boat:0,buoy:0}},
+ {c:"Quai flottant en L",o:{seed:21,shore:360,sun:400,cabin:1300,deck:520,dx1:500,dx2:1600,ladder:false,bench:0,boat:0,buoy:300}},
+ {c:"Élévateur à ponton",o:{seed:42,shore:340,sun:1300,cabin:0,deck:540,dx1:1100,dx2:1600,ladder:false,bench:0,boat:500,buoy:0}},
+ {c:"Quai sur roues",o:{seed:55,shore:380,sun:900,cabin:300,deck:520,dx1:700,dx2:1600,ladder:true,bench:0,boat:0,buoy:0}},
+ {c:"Passerelle et quai en T",o:{seed:77,shore:350,sun:700,cabin:0,deck:500,dx1:200,dx2:1600,ladder:false,bench:1200,boat:0,buoy:0}},
+ {c:"Retrait d'automne",o:{seed:91,shore:370,sun:1100,cabin:1250,deck:540,dx1:900,dx2:1600,ladder:false,bench:0,boat:0,buoy:400}}
+];
+document.getElementById('gal').innerHTML=gal.map((g,i)=>`<figure class="${g.big?'big':''}"><svg viewBox="0 0 1600 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scene(Object.assign({id:'g'+i},g.o))}</svg><img src="photos/realisation-${i+1}.jpg" alt="${esc(g.c)}" onerror="this.remove()"><figcaption>${esc(g.c)}</figcaption></figure>`).join('');
+
+/* ---------- formulaire ---------- */
+const besoins=["Installation","Retrait","Nouveau quai","Élévateur","Réparation"];
+document.getElementById('besoins').insertAdjacentHTML('beforeend',besoins.map((b,i)=>`<label class="chip"><input type="checkbox" id="b${i}" name="besoins" value="${esc(b)}"${i===0?' checked':''}><span>${esc(b)}</span></label>`).join(''));
+document.getElementById('yr').textContent=new Date().getFullYear();
+const f=document.getElementById('f');
+f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';f.reset();});
+}
+</script>
+</body>
+</html>
