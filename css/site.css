@@ -124,7 +124,7 @@ footer img{width:200px}
 footer b{color:#fff;font-family:Montserrat,sans-serif;display:block;margin-bottom:6px}
 footer a{color:#dbe5f3;text-decoration:none}
 footer a:hover{text-decoration:underline}
-footer .fb{display:inline-flex;align-items:center;gap:6px;margin-top:6px}
+.soc{display:inline-flex;gap:10px;vertical-align:middle}.soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);color:var(--ink)}.soc a:hover{background:var(--blue);border-color:var(--blue);color:#fff}footer .soc{margin-top:10px}footer .soc a{border-color:rgba(255,255,255,.25);color:#fff}footer .soc a:hover{text-decoration:none}
 footer small{grid-column:1/-1;display:block;margin-top:20px;color:#8590a6;font-size:13px}
 /* page produits */
 .phead{position:relative;color:#fff;background:#141c35;min-height:380px;display:grid;align-items:end}
