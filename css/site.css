@@ -187,3 +187,4 @@ details ul{margin:6px 0 10px}
 @media(max-width:560px){.svc,.grid3,.grid4,.lifts,.steps,.legend,form,.facts{grid-template-columns:minmax(0,1fr)}.facts{gap:10px}.logo img{height:42px}.cal div i{display:none}.cal div em{display:inline}.cal span{font-size:0;padding:0;height:34px}footer .wrap{grid-template-columns:minmax(0,1fr)}.gal{grid-auto-rows:170px}.subnav{top:63px}nav.top .btn{padding:0 16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 #ok.bad{background:#fdecec;color:#7f1d1d}
+.contact dd{overflow-wrap:anywhere;min-width:0}
